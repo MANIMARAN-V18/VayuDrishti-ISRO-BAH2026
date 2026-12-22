@@ -1,0 +1,42 @@
+name: VayuDrishti Live Snapshot Archive Workflow
+
+on:
+  workflow_dispatch: # Allows manual trigger from GitHub UI
+  # Scheduled every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
+  # Keeping schedule disabled until explicit user confirmation per project instructions
+  # schedule:
+  #   - cron: '0 */6 * * *'
+
+jobs:
+  snapshot-and-archive:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas numpy requests python-dotenv
+
+      - name: Archive Live CPCB Snapshot
+        env:
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+        run: |
+          python scripts/archive_live_snapshot.py
+
+      - name: Commit & Push Updated Live Archive
+        run: |
+          git config --global user.name "VayuDrishti Archive Bot"
+          git config --global user.email "bot@vayudrishti.local"
+          git add data/live_archive.csv || true
+          git diff --quiet && git diff --staged --quiet || git commit -m "Archive CPCB live snapshot [skip ci]"
+          git push || true
+

@@ -1,0 +1,14 @@
+{
+  "scaler_mean": 131.38013978130488,
+  "scaler_scale": 75.6828153529478,
+  "seq_len": 7,
+  "split_strategy": "Chronological Out-of-Time Test",
+  "test_r2": 0.8319,
+  "test_rmse": 23.51,
+  "persistence_r2": 0.8511,
+  "persistence_rmse": 21.7,
+  "model_type": "LSTMForecast",
+  "hidden_units": 32,
+  "num_layers": 2,
+  "parameters": 13473
+}

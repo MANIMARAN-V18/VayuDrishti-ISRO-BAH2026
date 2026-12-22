@@ -71,3 +71,21 @@ tmp/
 /xgb_pollutant_model_15city.pkl
 # Colab paths
 /content/drive/
+
+# VayuDrishti runtime, cache and temporary files
+*.db
+data/*_rebuilt.csv
+data/cpcb_raw_records.json
+data/cpcb_live_cache.json
+data/gee_hcho_cache.json
+data/alerts_history.csv
+data/dry_run_history.csv
+data/india_districts.geojson
+
+# Local tool folders and daily snapshots
+.agents/
+data/snapshots/
+# Saved data files that the cloud app needs
+!data/cpcb_live_cache.json
+!data/gee_hcho_cache.json
+themes/

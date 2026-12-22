@@ -1,0 +1,13 @@
+snapshot_timestamp,station,city,state,latitude,longitude,aqi,pm25,pm10,no2,so2,co,nh3,ozone,station_timestamp,source
+2026-10-20 11:11:56,"Industrial Area, Hajipur - BSPCB",Hajipur,Bihar,25.697189,85.2459,63,,63.0,27.0,7.0,,,,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)
+2026-10-20 11:11:56,"Forest Rest House, Manguraha - BSPCB",Manguraha,Bihar,27.308328,84.531742,107,62.0,76.0,,18.0,,,36.0,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)
+2026-10-20 11:11:56,"Rajbansi Nagar, Patna - BSPCB",Patna,Bihar,25.599486,85.113666,438,,80.0,31.0,11.0,40.0,,,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)
+2026-10-20 11:11:56,"Badarpur,Delhi-DPCC",Delhi,Delhi,28.513305,77.32634,127,68.0,83.0,,6.0,,19.0,,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)
+2026-10-20 11:11:56,"Lohiyanagar, Begusarai - BSPCB",Begusarai,Bihar,25.42742023,86.13886079,43,,43.0,8.0,,,,31.0,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)
+2026-10-20 11:11:56,"Anand Kala Kshetram, Rajamahendravaram - APPCB",Rajamahendravaram,Andhra Pradesh,16.9872867,81.7363176,48,,48.0,11.0,,,7.0,11.0,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)
+2026-10-20 11:11:56,"IITG, Guwahati - PCBA",Guwahati,Assam,26.2028636,91.70046436,22,,22.0,2.0,,,1.0,,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)
+2026-10-20 11:11:56,"Sita Rama Nagar, Kurnool - APPCB",Kurnool,Andhra Pradesh,15.83411,78.028546,123,67.0,,35.0,,,,21.0,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)
+2026-10-20 11:11:56,"Bapunagar, Vadodara - Nexteng Enviro",Vadodara,Gujarat,22.320153,73.216285,91,,91.0,16.0,11.0,,4.0,,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)
+2026-10-20 11:11:56,"Punjabi Bagh, Delhi - DPCC",Delhi,Delhi,28.674045,77.131023,154,,181.0,41.0,27.0,,,20.0,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)
+2026-10-20 11:11:56,"Stuart Hill, Madikeri - KSPCB",Madikeri,Karnataka,12.415911,75.73505,17,,17.0,3.0,7.0,,,,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)
+2026-10-20 11:11:56,"Mundka, Delhi - DPCC",Delhi,Delhi,28.684678,77.076574,368,209.0,,,13.0,,5.0,,20-10-2026 10:00:00,Live CPCB Station (data.gov.in)

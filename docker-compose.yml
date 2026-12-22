@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  vayudrishti-sentinel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vayudrishti_sentinel
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      - CPCB_API_KEY=${CPCB_API_KEY:-}
+      - ALERT_AQI_THRESHOLD=${ALERT_AQI_THRESHOLD:-300}
+      - ALERT_RECIPIENT_EMAILS=${ALERT_RECIPIENT_EMAILS:-}
+      - SMTP_SERVER=${SMTP_SERVER:-smtp.gmail.com}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+

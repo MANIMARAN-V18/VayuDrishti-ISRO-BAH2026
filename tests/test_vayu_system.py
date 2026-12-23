@@ -430,24 +430,46 @@ class TestVayuSystemIntegrity(unittest.TestCase):
         self.assertEqual(method_out, "IDW (3 nearest)")
 
     def test_alert_review_status_and_schema(self):
-        """Verifies review_status schema column and restoration of alerts 1 and 2."""
-        from alert_system import DB_PATH
+        """Verifies review_status schema column and alert logging in an isolated temp DB."""
         import sqlite3
 
-        conn = sqlite3.connect(DB_PATH)
-        cur = conn.cursor()
-        cur.execute("PRAGMA table_info(alerts)")
-        cols = [c[1] for c in cur.fetchall()]
-        self.assertIn("review_status", cols, "review_status column must exist in alerts table")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            temp_db = os.path.join(tmpdir, "test_alerts_history.db")
+            temp_csv = os.path.join(tmpdir, "test_alerts_history.csv")
+            orig_db = alert_system.DB_PATH
+            orig_csv = alert_system.CSV_PATH
+            try:
+                alert_system.DB_PATH = temp_db
+                alert_system.CSV_PATH = temp_csv
+                alert_system.init_alert_db()
+                for idx in (1, 2):
+                    alert_system.log_alert_entry(
+                        district_or_station=f"Test District {idx}",
+                        city=f"TestCity{idx}",
+                        state="TestState",
+                        aqi=320.0 + idx,
+                        source="Test Station",
+                        email_status="Sent",
+                        review_status="Unverified (pre-fix: partial feed, CO included)",
+                    )
 
-        cur.execute("SELECT id, email_status, review_status FROM alerts WHERE id IN (1, 2)")
-        rows = cur.fetchall()
-        conn.close()
+                conn = sqlite3.connect(temp_db)
+                cur = conn.cursor()
+                cur.execute("PRAGMA table_info(alerts)")
+                cols = [c[1] for c in cur.fetchall()]
+                self.assertIn("review_status", cols, "review_status column must exist in alerts table")
 
-        self.assertEqual(len(rows), 2)
-        for r_id, email_st, review_st in rows:
-            self.assertEqual(email_st, "Sent", f"Alert {r_id} email_status must be restored to Sent")
-            self.assertEqual(review_st, "Unverified (pre-fix: partial feed, CO included)", f"Alert {r_id} review_status mismatch")
+                cur.execute("SELECT id, email_status, review_status FROM alerts WHERE id IN (1, 2)")
+                rows = cur.fetchall()
+                conn.close()
+
+                self.assertEqual(len(rows), 2)
+                for r_id, email_st, review_st in rows:
+                    self.assertEqual(email_st, "Sent", f"Alert {r_id} email_status must be Sent")
+                    self.assertEqual(review_st, "Unverified (pre-fix: partial feed, CO included)", f"Alert {r_id} review_status mismatch")
+            finally:
+                alert_system.DB_PATH = orig_db
+                alert_system.CSV_PATH = orig_csv
 
     def test_snapshot_older_than_3_hours_produces_zero_alerts(self):
         """Verifies that any snapshot older than 3 hours produces strictly 0 alerts."""

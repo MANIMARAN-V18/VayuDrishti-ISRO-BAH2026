@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 > [!IMPORTANT]
-> **Disclaimer:** Student research prototype, not an official CPCB or ISRO product; live values are hourly readings and differ from the official 24-hour AQI. Developed solely for academic evaluation in the Bharatiya Antariksh Hackathon 2026.
+> **Disclaimer:** Student research prototype, not an official CPCB or ISRO product; the values shown come from a saved hourly snapshot (not live) and differ from the official 24-hour AQI. Developed solely for academic evaluation in the Bharatiya Antariksh Hackathon 2026.
 
 ---
 
@@ -32,16 +32,16 @@ This creates a critical spatial monitoring void: **Large parts of India, includi
 - **100% Dynamic Filtering:** Select any Indian State or UT to dynamically auto-center, auto-zoom, recalculate 6-month historical trends, and extract state-specific Top 10 Highest-AQI Districts across 594 districts (Census 2001 boundaries).
 
 ### 1b. 📡 Hourly CPCB Snapshot Telemetry & Instant AQI (CO Excluded)
-- **Saved hourly snapshot (about 525 CPCB stations; the count changes with each snapshot):** Paginates all 3,724 raw records from `data.gov.in` via free resources, cached per-page in `data/cpcb_raw_records.json` to allow seamless resuming.
+- **Saved hourly snapshot (513 CPCB stations in the 22 Dec 2026 snapshot; the count changes with each snapshot):** Paginates all raw records (3,885 in that snapshot) from `data.gov.in` via free resources, cached per-page in `data/cpcb_raw_records.json` to allow seamless resuming.
 - **Strict CPCB NAQI Rules:** Requires $\ge 3$ valid criteria pollutants, at least one particulate matter ($\text{PM}_{2.5}$ or $\text{PM}_{10}$), and rejection of readings exceeding upper physical ceilings.
 - **CO Excluded (Unverified Upstream Unit):** Analysis of the upstream `data.gov.in` feed revealed no `unit` field and live CO values ranging from $2.0$ to $133.0$ (median $39.0$), which is $10\times$ to $50\times$ higher than verified ambient concentrations ($0.12\text{ mg/m}^3$ median in `data/daily_combined.csv`). Under standard CPCB piecewise formulas ($50\text{ mg/m}^3$ Severe ceiling), this inflated 47.6% of stations to AQI 500. CO is excluded with the explicit code rule `# CO excluded: unit unverified in the data.gov.in feed`, restoring alignment with true particulate smog in the Indo-Gangetic Plain.
-- **Transparent Labelling:** All live numbers are strictly labeled **“Instant AQI (hourly reading, CO excluded)”**. The term "official AQI" is never used.
+- **Transparent Labelling:** All air-quality numbers are strictly labeled **“Instant AQI (hourly reading, CO excluded)”**. The term "official AQI" is never used.
 
 ### 2. 🛰️ Direct Google Earth Engine Satellite Telemetry (Sentinel-5P HCHO)
 - **Tropospheric Formaldehyde (HCHO) Column Density:** Ingests Copernicus Sentinel-5P TROPOMI Level-3 offline product (`COPERNICUS/S5P/OFFL/L3_HCHO`) across all 594 Indian districts (Census 2001 boundaries) via Google Earth Engine (`gee_satellite_hcho.py`).
 - **Quality Assurance & Ingestion Filter (`qa_value`):**
   Source: Google Earth Engine Data Catalog (`COPERNICUS/S5P/OFFL/L3_HCHO`). Level-2 orbit data is gridded to Level-3 after filtering out pixels with `qa_value` below 50%.
-- **594 District Statistics:** 14-day mean tropospheric density ranges from $4.50 \times 10^{-5}\text{ mol/m}^2$ (Himalayan districts: West Sikkim) to $3.10 \times 10^{-4}\text{ mol/m}^2$ (urban/industrial: Greater Bombay), with median $1.61 \times 10^{-4}\text{ mol/m}^2$ ($9.71 \times 10^{15}\text{ molec/cm}^2$) and exactly zero negative values.
+- **593 District Statistics:** 14-day mean tropospheric density (7 to 21 Dec 2026) ranges from $3.52 \times 10^{-5}\text{ mol/m}^2$ (South Sikkim) to $3.00 \times 10^{-4}\text{ mol/m}^2$ (Kozhikode, Kerala), with median $1.47 \times 10^{-4}\text{ mol/m}^2$ ($8.87 \times 10^{15}\text{ molec/cm}^2$) and exactly zero negative values. It is a regional indicator, not a validated hotspot measure.
 
 ### 3. 🌀 Surface Wind & Dispersion Engine (Open-Meteo, fetched at report time)
 - **100% Free & Secure HTTPS Telemetry:** Zero API keys, no account creation, and zero tracking.
@@ -171,7 +171,7 @@ VayuDrishti is built strictly on open data and public scientific feeds:
    - **Source:** Open-Meteo Weather API (incorporating ECMWF IFS and GFS models).
    - **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0).
 4. **Administrative Boundaries:**
-   - **Source:** Census of India 2001 district polygons (594 districts).
+   - **Source:** Census of India 2001 district boundaries from DataMeet (CC BY 2.5 India), simplified: 593 districts plus one grey area named 'Data Not Available'. Credits and licences for all data: see `DATA_LICENCE.md`.
    - **Licence:** Open spatial dataset published for non-commercial research and academic use.
 5. **Software Codebase:**
    - **Licence:** MIT License (see [`LICENSE`](LICENSE)).

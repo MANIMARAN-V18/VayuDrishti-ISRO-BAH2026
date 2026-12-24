@@ -12,6 +12,8 @@
 > [!IMPORTANT]
 > **Disclaimer:** Student research prototype, not an official CPCB or ISRO product; the values shown come from a saved hourly snapshot (not live) and differ from the official 24-hour AQI. Developed solely for academic evaluation in the Bharatiya Antariksh Hackathon 2026.
 
+**Live demo:** https://vayu-drishti-isro-2026.streamlit.app/ (saved snapshot, not live data; see the age shown on each page)
+
 ---
 
 ## 🎯 National Mission & Operational Context
